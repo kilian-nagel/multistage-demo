@@ -10,7 +10,7 @@ http
       res.end(JSON.stringify(body));
     };
     if (req.url === "/api/hello") {
-      return json(200, { message: "Hello from the backend stage", startedAt });
+      return json(200, { message: "Hello from the backend stage (v2)", startedAt });
     }
     if (req.url === "/api/health" || req.url === "/") {
       return json(200, { status: "ok" });
