@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Multi-stage demo</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 4rem auto; }
+      code { background: #f2f2f2; padding: 0.1rem 0.3rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Frontend stage</h1>
+    <p>This page is served by the <code>frontend</code> stage.</p>
+    <p>Backend says: <strong id="backend">calling /api/hello…</strong></p>
+    <script>
+      fetch("/api/hello")
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+        .then((body) => (document.getElementById("backend").textContent = body.message))
+        .catch((err) => (document.getElementById("backend").textContent = `unreachable (${err.message})`));
+    </script>
+  </body>
+</html>
