@@ -1,0 +1,6 @@
+{
+  "name": "railpack-demo",
+  "private": true,
+  "scripts": { "start": "node backend/server.js" },
+  "engines": { "node": ">=22" }
+}
